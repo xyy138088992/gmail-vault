@@ -1,0 +1,15 @@
+node_modules/
+dist/
+web/dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.dev.vars.example
+*.local
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+*.enc.json
+gmail-vault-share*.zip

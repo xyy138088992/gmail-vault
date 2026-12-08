@@ -1,0 +1,37 @@
+{
+  "name": "gmail-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev:web\" \"npm run dev:worker\"",
+    "dev:web": "vite --port 5173",
+    "dev:worker": "wrangler dev --port 8787 --test-scheduled",
+    "build": "vite build",
+    "typecheck": "vue-tsc -p tsconfig.web.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply gmail-vault-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply gmail-vault-db --remote",
+    "gen:secrets": "node scripts/hash-password.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.39.3",
+    "hono": "^4.7.5",
+    "lucide-vue-next": "^0.483.0",
+    "pinia": "^3.0.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.3",
+    "vue-tsc": "^2.2.8",
+    "wrangler": "^4.6.0"
+  }
+}
